@@ -6,11 +6,11 @@
   const emit = (name, course, extra) => {
     if (typeof window.gtag === 'function') window.gtag('event', name, Object.assign({service_page: page, course_id: course}, extra || {}));
   };
-  const allowed = ['winter_2026','group_zoom','level1_digital','private_10','private_16','private_24','private_other','organization','other'];
+  const allowed = ['winter_2026','group_zoom','level1_digital','private_single','private_10','private_16','private_24','private_other','organization','other'];
   const form = document.querySelector('form[action="https://formsubmit.co/levhasiman@gmail.com"]');
   if (form) {
     const choice = form.querySelector('#interest') || form.querySelector('[name="תחום עניין"]');
-    const packages = {'private_10':'שיעורים פרטיים — 10 שיעורים','private_16':'שיעורים פרטיים — 16 שיעורים','private_24':'שיעורים פרטיים — 24 שיעורים'};
+    const packages = {'private_single':'שיעור פרטי בודד','private_10':'שיעורים פרטיים — 10 שיעורים','private_16':'שיעורים פרטיים — 16 שיעורים','private_24':'שיעורים פרטיים — 24 שיעורים'};
     const lang = document.documentElement.lang;
     if (choice && choice.tagName === 'SELECT' && lang === 'he') {
       Object.values(packages).forEach(function(label) {
