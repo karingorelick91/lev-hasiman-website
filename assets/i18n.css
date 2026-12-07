@@ -61,3 +61,17 @@ html[data-theme="dark"] .site-footer .languages a[aria-current="page"]{backgroun
  .topbar.i18n-enhanced.menu-open > .languages a{flex:1 1 85px}
 }
 @media(prefers-reduced-motion:no-preference){.topbar.i18n-enhanced .main-nav a,.topbar.i18n-enhanced .languages a{transition:background-color .15s ease,color .15s ease}}
+
+/* RTL presentation for the Arabic localization only. */
+html[lang="ar"] main:not([hidden]),html[lang="ar"] .site-footer {text-align:right}
+html[lang="ar"] .topbar.i18n-enhanced.menu-open .main-nav a {text-align:right}
+html[lang="ar"] .cards {gap:14px}
+html[lang="ar"] .card {min-width:0; padding:clamp(16px,2.4vw,23px); text-align:right; overflow-wrap:break-word}
+html[lang="ar"] .card :is(h2,h3,strong) {
+  margin-block:0 6px; font-size:clamp(1.35rem,1.04rem + 0.85vw,1.67rem);
+  font-weight:800; line-height:1.35;
+}
+html[lang="ar"] .card p {margin-block:0.3rem 0.6rem;font-size:1.1rem;line-height:1.56}
+html[lang="ar"] .card a {font-size:1.06rem}
+html[lang="ar"] .card > :last-child {margin-block-end:0}
+html[lang="ar"] .form input:is([type="email"],[type="tel"]) {direction:ltr;text-align:right}
