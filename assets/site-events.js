@@ -410,7 +410,12 @@
     if (channel === 'whatsapp' || channel === 'email' || channel === 'leadform') {
       // A contact click is NOT a lead, registration or paid purchase.
       track('contact_click', {contact_method: channel, service_page: page});
-      if (channel === 'whatsapp') track('whatsapp_click', {service_page: page, placement: ['floating','service','contact','home'].includes(link.dataset.waPlacement) ? link.dataset.waPlacement : 'other'});
+      if (channel === 'whatsapp') {
+        const details = {service_page: page, placement: ['floating','service','contact','home'].includes(link.dataset.waPlacement) ? link.dataset.waPlacement : 'other'};
+        const course = link.dataset.waCourse;
+        if (['private_single', 'private_24', 'december_morning'].includes(course)) details.course_id = course;
+        track('whatsapp_click', details);
+      }
     } else if (link.dataset.serviceLink) {
       const url = new URL(link.href, window.location.origin);
       track('service_view_click', {service_page: page, destination_path: url.pathname});
