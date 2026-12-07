@@ -316,7 +316,7 @@
     style.textContent = [
       '.menu-link-icon{display:none;width:20px;height:20px;flex:0 0 20px;stroke:currentColor}',
       '.language-flag{display:inline-block;flex:0 0 auto;font-size:1.1em;line-height:1;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;unicode-bidi:isolate}',
-      '.language-flag-ar{position:relative;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:19px;height:15px;border:1px solid currentColor;border-radius:2px;font:700 12px/1 system-ui,Arial,sans-serif;color:inherit}',
+      '.language-flag-ar{position:relative;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:19px;height:15px;border:1px solid #087047;border-radius:2px;font:700 12px/1 system-ui,Arial,sans-serif;color:#fff;background:#087047}',
       '.language-flag-ar:before{content:"";position:absolute;inset-inline-end:-3px;top:-2px;width:1px;height:18px;background:currentColor}',
       '.he-language-options a,.site-header .languages a,.site-footer .languages a{display:inline-flex;align-items:center;justify-content:center;gap:7px}',
       '.menu-globe-icon{display:inline-block;width:20px;height:20px;vertical-align:-4px;margin-inline-end:9px}',
