@@ -75,3 +75,16 @@ html[lang="ar"] .card p {margin-block:0.3rem 0.6rem;font-size:1.1rem;line-height
 html[lang="ar"] .card a {font-size:1.06rem}
 html[lang="ar"] .card > :last-child {margin-block-end:0}
 html[lang="ar"] .form input:is([type="email"],[type="tel"]) {direction:ltr;text-align:right}
+
+/* The Arabic cards keep the same clear hierarchy without using the Hebrew font. */
+html[lang="ar"] body[data-page="home"] .cards {grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+html[lang="ar"] body[data-page="home"] .card {
+  font-family:Tahoma,Arial,sans-serif;border-radius:20px;border-block-start:4px solid var(--wine);
+  padding:clamp(18px,2.5vw,27px);
+}
+html[lang="ar"] body[data-page="home"] .card h3 {
+  font-size:clamp(1.65rem,1.28rem + 0.85vw,2rem);font-weight:800;line-height:1.28;
+}
+html[lang="ar"] body[data-page="home"] .card p {font-size:1.2rem;line-height:1.5}
+html[lang="ar"] body[data-page="home"] .card .eyebrow{font-size:.95rem}
+@media(max-width:740px){html[lang="ar"] body[data-page="home"] .cards{grid-template-columns:1fr}}
