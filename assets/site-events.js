@@ -22,7 +22,8 @@
     const links = [
       ['עברית', '/' + (currentPath ? currentPath + '/' : ''), 'he'],
       ['English', '/en/' + (translatedPath ? translatedPath + '/' : ''), 'en'],
-      ['Русский', '/ru/' + (translatedPath ? translatedPath + '/' : ''), 'ru']
+      ['Русский', '/ru/' + (translatedPath ? translatedPath + '/' : ''), 'ru'],
+      ['العربية', '/ar/' + (translatedPath ? translatedPath + '/' : ''), 'ar']
     ];
     const actions = document.querySelector('header .header-actions');
     const siteNav = document.querySelector('header #site-nav');
@@ -104,14 +105,16 @@
   // Reuse the Hebrew site's theme preference and add responsive navigation to all localized pages.
   (function setupLocalizedHeader() {
     const locale = document.documentElement.lang;
-    if (locale !== 'en' && locale !== 'ru') return;
+    if (!['en', 'ru', 'ar'].includes(locale)) return;
     const topbar = document.querySelector('.site-header .topbar');
     if (!topbar) return;
     const siteNav = topbar.querySelector('.main-nav');
     const languageNav = topbar.querySelector('.languages');
     if (!siteNav || !languageNav) return;
 
-    const labels = locale === 'ru'
+    const labels = locale === 'ar'
+      ? { dark: 'الوضع الداكن', light: 'الوضع الفاتح', menu: 'القائمة', close: 'أغلق القائمة', languages: 'اللغات' }
+      : locale === 'ru'
       ? { dark: 'Тёмная тема', light: 'Светлая тема', menu: 'Меню', close: 'Закрыть меню', languages: 'Языки' }
       : { dark: 'Dark mode', light: 'Light mode', menu: 'Menu', close: 'Close menu', languages: 'Languages' };
 
@@ -291,14 +294,15 @@
       });
     });
 
-    const flags = { he: '🇮🇱', en: '🇬🇧', ru: '🇷🇺' };
+    const flags = { he: '🇮🇱', en: '🇬🇧', ru: '🇷🇺', ar: 'ع' };
     document.querySelectorAll('.he-language-options a[lang], .site-header .languages a[lang], .site-footer .languages a[lang]').forEach(function (anchor) {
       const lang = anchor.getAttribute('lang');
       if (!flags[lang] || anchor.querySelector('.language-flag')) return;
       const flag = document.createElement('span');
-      flag.className = 'language-flag';
+      flag.className = 'language-flag' + (lang === 'ar' ? ' language-flag-ar' : '');
       flag.setAttribute('aria-hidden', 'true');
       flag.textContent = flags[lang];
+      if (lang === 'ar') flag.dir = 'rtl';
       anchor.insertBefore(flag, anchor.firstChild);
     });
 
@@ -312,6 +316,8 @@
     style.textContent = [
       '.menu-link-icon{display:none;width:20px;height:20px;flex:0 0 20px;stroke:currentColor}',
       '.language-flag{display:inline-block;flex:0 0 auto;font-size:1.1em;line-height:1;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;unicode-bidi:isolate}',
+      '.language-flag-ar{position:relative;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:19px;height:15px;border:1px solid currentColor;border-radius:2px;font:700 12px/1 system-ui,Arial,sans-serif;color:inherit}',
+      '.language-flag-ar:before{content:"";position:absolute;inset-inline-end:-3px;top:-2px;width:1px;height:18px;background:currentColor}',
       '.he-language-options a,.site-header .languages a,.site-footer .languages a{display:inline-flex;align-items:center;justify-content:center;gap:7px}',
       '.menu-globe-icon{display:inline-block;width:20px;height:20px;vertical-align:-4px;margin-inline-end:9px}',
       '@media(max-width:920px){',
@@ -332,7 +338,9 @@
   // Direct written contact in WhatsApp; retain the existing enquiry forms.
   (function setupWhatsAppContact() {
     const locale = document.documentElement.lang;
-    const labels = locale === 'ru'
+    const labels = locale === 'ar'
+      ? {text:'راسلونا عبر واتساب', message:'مرحبًا كارين، أودّ الاستفسار عن الدورات.', dismiss:'إخفاء زر واتساب', restore:'إظهار زر واتساب'}
+      : locale === 'ru'
       ? {text:'Написать в WhatsApp', message:'Здравствуйте, Карин! Я нашёл(ла) сайт Lev HaSiman и хочу узнать о курсах.', dismiss:'Скрыть WhatsApp', restore:'Показать WhatsApp'}
       : locale === 'en'
       ? {text:'Chat on WhatsApp', message:'Hi Karin, I found the Lev HaSiman website and would like to learn about the courses.', dismiss:'Hide WhatsApp', restore:'Show WhatsApp'}
