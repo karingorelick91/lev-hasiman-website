@@ -23,3 +23,16 @@ html[data-theme=dark] .lev-welcome-preview,html[data-theme=dark] .lev-paths-grid
 @media(max-width:760px){.lev-welcome-grid,.lev-paths-grid{grid-template-columns:1fr}.lev-welcome-preview{max-width:580px}.lev-welcome-actions a{max-width:100%}}
 @media(max-width:380px){.lev-welcome-actions{display:grid;grid-template-columns:1fr}.lev-welcome-actions a{width:100%}}
 @media(forced-colors:active){.lev-welcome-preview,.lev-paths-grid article{border:2px solid CanvasText}}
+
+/* Printed-studio details; decoration stays behind rather than under text. */
+.lev-welcome{position:relative;overflow:hidden;isolation:isolate}
+.lev-welcome::after{content:"";position:absolute;z-index:-1;inset-inline-end:2.5%;inset-block-start:15%;width:min(40vw,540px);aspect-ratio:1.6;border-radius:48% 52% 57% 43%;background:#f4d6e2;transform:rotate(-7deg);pointer-events:none}
+.lev-welcome-preview{border-radius:25px 16px 24px 17px;box-shadow:0 14px 30px #30132117}
+.lev-welcome-preview figcaption{border-inline-start:4px solid #a93663}
+.lev-kicker::before{content:"";display:inline-block;inline-size:.75rem;block-size:.75rem;margin-inline-end:.55rem;border:2px solid currentColor;border-radius:55% 45% 52% 48%;vertical-align:0}
+.lev-paths-grid article{border-block-start:4px solid #9a315b;border-radius:20px 16px 20px 16px;box-shadow:0 7px 18px #3211210c}
+.lev-paths-grid article:nth-child(2){border-block-start-color:#c47290}
+.lev-paths-grid article:nth-child(3){border-block-start-color:#762449}
+html[data-theme="dark"] .lev-welcome::after{background:#563047}
+@media(max-width:760px){.lev-welcome::after{inset-block-start:auto;inset-block-end:3%;inline-size:84%;inset-inline-end:0}}
+@media(forced-colors:active){.lev-welcome::after,.lev-kicker::before{display:none}}

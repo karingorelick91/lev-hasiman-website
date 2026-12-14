@@ -13,3 +13,10 @@ html[data-theme="dark"] .lev-social-footer{color:#fff1f6}
 html[data-theme="dark"] .lev-social-footer a:hover{background:#522339;color:#fff1f6}
 html[data-theme="dark"] .lev-social-footer a:focus-visible{outline-color:#ffe1ef}
 @media(forced-colors:active){.lev-social-footer a{forced-color-adjust:auto;border:1px solid LinkText;color:LinkText}}
+
+/* Ink on paper: readable on both the dark Hebrew footer and light footers. */
+.lev-social-footer nav a,.lev-social-footer nav a:visited,
+html[data-theme="dark"] .lev-social-footer nav a,html[data-theme="dark"] .lev-social-footer nav a:visited{background:#fff3f7;color:#621335;border-radius:49% 51% 48% 52%}
+.lev-social-footer nav a:hover,html[data-theme="dark"] .lev-social-footer nav a:hover{background:#f4ccd9;color:#461024}
+.lev-social-footer a:focus-visible{outline:3px solid #e0608d;outline-offset:3px}
+@media(forced-colors:active){.lev-social-footer nav a,.lev-social-footer nav a:visited,html[data-theme="dark"] .lev-social-footer nav a,html[data-theme="dark"] .lev-social-footer nav a:visited{background:Canvas;color:LinkText;border-color:LinkText}.lev-social-footer a:focus-visible{outline-color:Highlight}}
