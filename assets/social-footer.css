@@ -7,6 +7,7 @@
 .lev-social-footer a:focus-visible{outline:3px solid #651237;outline-offset:3px}
 .lev-social-footer svg{flex:none}
 .lev-social-footer .lev-rocket-top{margin-block-start:16px;padding:5px 14px;font-weight:700;border:2px solid currentColor}
+.lev-social-footer .lev-rocket-top{gap:9px}.lev-pointing-hand{height:auto;width:68px;display:block}
 .lev-rocket-heart{fill:#b81734}
 html[data-theme="dark"] .lev-social-footer{color:#fff1f6}
 html[data-theme="dark"] .lev-social-footer a{background:#29161f;color:#fff1f6;border-color:#bf8ca3}
