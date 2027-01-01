@@ -6,7 +6,7 @@
   const emit = (name, course, extra) => {
     if (typeof window.gtag === 'function') window.gtag('event', name, Object.assign({service_page: page, course_id: course}, extra || {}));
   };
-  const allowed = ['winter_2026','group_zoom','level1_digital','private_single','private_10','private_16','private_24','private_other','organization','other'];
+  const allowed = ['winter_2026','group_zoom','level1_digital','level2','private_single','private_10','private_16','private_24','private_other','organization','other'];
   const form = document.querySelector('form[action="https://formsubmit.co/levhasiman@gmail.com"]');
   if (form) {
     const choice = form.querySelector('#interest') || form.querySelector('[name="תחום עניין"]');
@@ -18,10 +18,12 @@
       });
       const requested = new URLSearchParams(location.search).get('plan');
       if (Object.prototype.hasOwnProperty.call(packages, requested)) choice.value = packages[requested];
+      if (requested === 'level2' && Array.from(choice.options).some(o => o.value === 'בירור התאמה לרמה 2')) choice.value = 'בירור התאמה לרמה 2';
     }
     const course = function () {
       const value = choice ? choice.value : '';
       for (const id of Object.keys(packages)) if (value === packages[id]) return id;
+      if (value === 'בירור התאמה לרמה 2') return 'level2';
       if (page === 'winter-contact' || value === 'קורס החורף בזום — 7.12.2026') return 'winter_2026';
       if (['קורס קבוצתי בזום','Live beginner Zoom course','Групповой курс в Zoom'].includes(value)) return 'group_zoom';
       if (['שאלה על הקורס הדיגיטלי','Digital Level 1','Видеокурс, уровень 1'].includes(value)) return 'level1_digital';
