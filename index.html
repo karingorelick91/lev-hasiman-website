@@ -161,23 +161,63 @@ html[data-theme="dark"] .home-launch-spotlight{background:var(--soft)}html[data-
 <meta name="twitter:description" content="למדו שפת סימנים ישראלית עם קארין גורליק: קורס דיגיטלי בקצב שלכם ב־299 ₪, קורס קבוצתי בזום, תרגול איות בחינם וסדנאות לארגונים.">
 <meta name="twitter:image" content="https://levhasiman.co.il/assets/og/home.png">
 <meta name="twitter:image:alt" content="לימוד שפת הסימנים הישראלית למתחילים | לב הסימן">
-</head><body data-page="home"><a class="skip" href="#main">דילוג לתוכן הראשי</a><header id="page-top" tabindex="-1" class="header"><div class="container head"><a aria-label="לב הסימן, מעבר לדף הבית" href="/"><img alt="לב הסימן, סטודיו לשפה, איור וסיפור" class="logo" height="87" src="/assets/logo.png" data-logo-light="/assets/logo.png" data-logo-dark="/assets/logo-dark.png" width="205"></a><div class="header-actions"><button type="button" class="theme-toggle" id="theme-toggle" aria-label="מצב כהה" aria-pressed="false"><span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">מצב כהה</span></button><button type="button" class="menu-toggle" id="menu-toggle" aria-controls="site-nav" aria-expanded="false" aria-label="פתיחת תפריט ניווט"><span class="hamburger" aria-hidden="true"><span></span><span></span><span></span></span><span class="menu-label">תפריט</span></button></div><nav id="site-nav" class="nav" aria-label="ניווט ראשי"><a href="/#courses">מסלולי לימוד</a><a href="/courses-2027/">קורסי 2027</a><a href="/digital-course/">קורס דיגיטלי</a><a href="/organizations/">לארגונים</a><a href="/about/">על קארין</a><a href="/#reviews">המלצות</a><a href="/fingerspelling-practice/">אימון איות</a><a href="/guides/">מדריכים</a><a href="/#contact">יצירת קשר</a></nav></div></header><main id="main" tabindex="-1"><section class="lev-welcome" id="home" aria-labelledby="lev-welcome-title">
+<style id="lev-sign-hero-css">
+.lev-welcome#home{background:#08060a;color:#fff}
+.lev-welcome#home::after{display:none}
+.lev-welcome#home .lev-kicker{color:#f3bddb}
+.lev-welcome#home h1{color:#fff}
+.lev-welcome#home h1 span{color:#f2a9d1}
+.lev-welcome#home a{color:#f8c8e2}
+.lev-welcome#home .btn{background:#f2c9d6;color:#2b1123!important;border-color:#f2c9d6}
+.lev-welcome#home .btn:hover{background:#fff;border-color:#fff}
+.lev-welcome#home .btn.secondary{background:transparent;color:#f4c9e0!important;border-color:#ba80a8}
+.lev-welcome#home .btn.secondary:hover{background:#32212e}
+.lev-welcome#home a:focus-visible,.lev-welcome#home button:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.lev-welcome#home .lev-sign-hero{background:transparent;color:#fff;border:0;border-radius:0;box-shadow:none;text-align:center;overflow:visible}
+.lev-welcome#home .lev-sign-stage{background:transparent}
+.lev-welcome#home .lev-sign-stage video{background:transparent;mask-image:linear-gradient(to bottom,#000 0%,#000 93%,transparent 100%)}
+.lev-welcome#home .lev-sign-caption{background:transparent}
+.lev-welcome#home .lev-sign-actions button{background:transparent}
+@media(forced-colors:active){.lev-welcome#home{background:Canvas;color:CanvasText}.lev-welcome#home h1{color:CanvasText}.lev-welcome#home .lev-sign-hero{border:0}}
+.lev-sign-stage{background:#08060a;aspect-ratio:1/1;display:grid;place-items:center}
+.lev-sign-stage video{display:block;width:100%;height:auto;max-height:100%;object-fit:contain;background:#08060a}
+.lev-welcome-preview.lev-sign-hero .lev-sign-caption{display:flex;flex-direction:column;align-items:center;gap:10px;border:0;padding:5px 16px 19px;background:transparent}
+.lev-welcome-preview.lev-sign-hero .lev-sign-karaoke{display:inline-block;color:#fff;font-weight:800;font-size:clamp(1.6rem,4.2vw,2.6rem);line-height:1.25;position:relative;isolation:isolate;padding:.13em .18em .24em}
+.lev-sign-karaoke::after{content:"";position:absolute;bottom:0;right:0;height:3px;width:calc(var(--lev-progress,0)*100%);background:#efa8d6;border-radius:3px}
+.lev-sign-hero.is-signing .lev-sign-karaoke,.lev-sign-hero.has-played .lev-sign-karaoke{color:#f9bbdf}
+.lev-sign-actions{display:flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:10px 16px}
+.lev-sign-actions button{font:700 1rem/1.3 Arial,sans-serif;min-height:44px;padding:8px 14px;border-radius:999px;background:#2b182a;color:#fff;border:1px solid #b67baf;cursor:pointer}
+.lev-sign-actions a{color:#fff!important;font-size:1rem;font-weight:700;text-underline-offset:4px;min-height:44px;display:inline-flex;align-items:center}
+.lev-sign-actions button:focus-visible,.lev-sign-actions a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media(max-width:760px){.lev-welcome-preview.lev-sign-hero{max-width:420px;width:100%;justify-self:center}.lev-sign-stage{aspect-ratio:1/1}}
+@media(prefers-reduced-motion:reduce){.lev-sign-karaoke::after{width:100%}}
+@media(forced-colors:active){.lev-sign-hero{border:2px solid CanvasText}.lev-sign-karaoke::after{background:CanvasText}.lev-sign-actions button{border:2px solid ButtonText}}
+
+.lev-welcome#home .lev-welcome-grid{grid-template-columns:minmax(0,1fr) minmax(280px,.88fr);grid-template-areas:"intro media" "copy media";column-gap:clamp(18px,5vw,60px);row-gap:4px;align-items:center}
+.lev-welcome#home .lev-welcome-intro{grid-area:intro;align-self:end}
+.lev-welcome#home .lev-welcome-copy{grid-area:copy;align-self:start}
+.lev-welcome#home .lev-sign-hero{grid-area:media}
+@media(max-width:760px){.lev-welcome#home .lev-welcome-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "media" "copy";gap:12px}.lev-welcome#home .lev-sign-hero{width:min(100%,340px)}.lev-welcome#home .lev-welcome-intro h1{margin-bottom:0}.lev-welcome#home .lev-sign-caption{padding-bottom:4px}.lev-welcome#home .lev-welcome-copy>p:first-child{margin-top:8px}}
+</style></head><body data-page="home"><a class="skip" href="#main">דילוג לתוכן הראשי</a><header id="page-top" tabindex="-1" class="header"><div class="container head"><a aria-label="לב הסימן, מעבר לדף הבית" href="/"><img alt="לב הסימן, סטודיו לשפה, איור וסיפור" class="logo" height="87" src="/assets/logo.png" data-logo-light="/assets/logo.png" data-logo-dark="/assets/logo-dark.png" width="205"></a><div class="header-actions"><button type="button" class="theme-toggle" id="theme-toggle" aria-label="מצב כהה" aria-pressed="false"><span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">מצב כהה</span></button><button type="button" class="menu-toggle" id="menu-toggle" aria-controls="site-nav" aria-expanded="false" aria-label="פתיחת תפריט ניווט"><span class="hamburger" aria-hidden="true"><span></span><span></span><span></span></span><span class="menu-label">תפריט</span></button></div><nav id="site-nav" class="nav" aria-label="ניווט ראשי"><a href="/#courses">מסלולי לימוד</a><a href="/courses-2027/">קורסי 2027</a><a href="/digital-course/">קורס דיגיטלי</a><a href="/organizations/">לארגונים</a><a href="/about/">על קארין</a><a href="/#reviews">המלצות</a><a href="/fingerspelling-practice/">אימון איות</a><a href="/guides/">מדריכים</a><a href="/#contact">יצירת קשר</a></nav></div></header><main id="main" tabindex="-1"><section class="lev-welcome" id="home" aria-labelledby="lev-welcome-title">
 <div class="container lev-welcome-grid">
-<div class="lev-welcome-copy">
-<p class="lev-kicker">לב הסימן · קורסים ותרגול עם קארין גורליק</p>
-<h1 id="lev-welcome-title">ללמוד את שפת הסימנים הישראלית<br><span>ולהתחיל שיחה</span></h1>
-<p>אני קארין, מורה חירשת לשפת הסימנים הישראלית, מלמדת מאז 2014. אצלי לא רק לומדים איך מסמנים, אלא מבינים איך השפה פועלת: תנועות הידיים, הבעות הפנים, השימוש במרחב וההקשר. כך מתקדמים מסימנים שימושיים לשיחה.</p>
+<div class="lev-welcome-intro"><p class="lev-kicker">לב הסימן · קורסים ותרגול עם קארין גורליק</p>
+<h1 id="lev-welcome-title">ללמוד את שפת הסימנים הישראלית<br><span>ולהתחיל שיחה</span></h1></div>
+<figure class="lev-welcome-preview lev-sign-hero" aria-label="קארין גורליק מברכת בשפת הסימנים הישראלית">
+<div class="lev-sign-stage">
+<video id="lev-sign-video" width="432" height="432" playsinline muted preload="none" controls poster="/assets/welcome-poster.webp" aria-label="קארין מסמנת ברוכים הבאים" aria-describedby="lev-sign-caption"><source src="/assets/welcome-hologram.mp4" type="video/mp4">קארין מסמנת: ברוכים הבאים.</video>
+</div>
+<figcaption class="lev-sign-caption">
+<span class="lev-sign-karaoke" id="lev-sign-caption" dir="rtl">ברוכים הבאים</span>
+<div class="lev-sign-actions"><button type="button" id="lev-sign-play" hidden aria-label="ניגון סרטון הברכה">ניגון</button><a href="/free-lesson/">לשיעור הראשון בחינם</a></div>
+</figcaption>
+</figure>
+<div class="lev-welcome-copy"><p>אני קארין, מורה חירשת לשפת הסימנים הישראלית, מלמדת מאז 2014. אצלי לא רק לומדים איך מסמנים, אלא מבינים איך השפה פועלת: תנועות הידיים, הבעות הפנים, השימוש במרחב וההקשר. כך מתקדמים מסימנים שימושיים לשיחה.</p>
 <div class="lev-welcome-actions">
 <a class="btn" href="/free-lesson/" data-service-link="true">מתחילים בשיעור חינמי</a>
 <a class="btn secondary" href="/mini-course/" data-service-link="mini-course">מיני־קורס · 49 ₪</a>
 <a class="btn secondary" href="/course-match/" data-service-link="course-match">תבדוק לי מסלול מתאים</a>
 </div>
-<p class="lev-welcome-note"><strong>הצעד הבא:</strong> אחרי המיני־קורס אפשר להמשיך אל <a href="/digital-course/" data-service-link="true">רמה 1 בלימוד עצמי · 299 ₪</a>, עם 10 שיעורים ו־40 תרגולים עם תשובות, גישה לחצי שנה וללא משוב אישי.<br><strong>רוצים ללמוד בזום עם מורה?</strong> <a href="/sign-language-course/" data-service-link="winter">קורס שישי</a> (מתוכנן ל־<time datetime="2027-02-12">12.2.2027</time>) או <a href="/private-lessons/" data-service-link="true">שיעורים פרטיים</a>.</p>
-</div>
-<figure class="lev-welcome-preview">
-<iframe src="https://www.youtube-nocookie.com/embed/dLU8qrVsAtw" title="השיחה הראשונה שלי בשפת הסימנים – שיעור חינמי" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
-<figcaption><strong>השיחה הראשונה שלי בשפת הסימנים</strong><span><a href="/free-lesson/">שיעור חינמי עם תרגול · כ־4 דקות</a></span></figcaption>
-</figure>
+<p class="lev-welcome-note"><strong>הצעד הבא:</strong> אחרי המיני־קורס אפשר להמשיך אל <a href="/digital-course/" data-service-link="true">רמה 1 בלימוד עצמי · 299 ₪</a>, עם 10 שיעורים ו־40 תרגולים עם תשובות, גישה לחצי שנה וללא משוב אישי.<br><strong>רוצים ללמוד בזום עם מורה?</strong> <a href="/sign-language-course/" data-service-link="winter">קורס שישי</a> (מתוכנן ל־<time datetime="2027-02-12">12.2.2027</time>) או <a href="/private-lessons/" data-service-link="true">שיעורים פרטיים</a>.</p></div>
 </div></section><div class="container winter-proof"><div aria-label="הניסיון שלי" class="metrics"><div class="metric"><strong>2014</strong><span>מלמדת מאז</span></div><div class="metric"><strong>100+</strong><span>קבוצות לימוד</span></div><div class="metric"><strong>1,000+</strong><span>תלמידים, בהם משפחות ואנשי מקצוע</span></div></div></div><section class="section soft" id="practice"><div class="container"><div class="section-title"><p class="eyebrow">תרגול חינמי</p><h2>אימון איות בשפת הסימנים הישראלית – מאייתים מהלב</h2><p>רוצים לדעת איך מאייתים את השם שלכם בשפת הסימנים הישראלית? הקלידו שם או מילה, צפו באותיות והתאמנו בקצב שלכם.</p><div class="lev-welcome-actions"><a class="btn" href="/fingerspelling-practice/">לתרגול איות באצבעות בחינם</a> <a class="btn secondary" href="/trivia/">לטריוויה: 10 שאלות על שפת הסימנים</a></div></div></div></section><section class="section lev-paths" id="courses" aria-labelledby="lev-paths-title"><div class="container">
 <div class="section-title"><p class="eyebrow">מסלולי לימוד</p><h2 id="lev-paths-title">מה מתאים לכם?</h2><p>לא בטוחים מאיפה להתחיל? שלוש שאלות קצרות יעזרו לכם לבחור את המסלול הנכון.</p><p><a class="btn" href="/course-match/" data-service-link="course-match">תבדוק לי מסלול מתאים</a></p></div>
 <div class="lev-paths-grid">
@@ -277,4 +317,20 @@ html[data-theme="dark"] .home-launch-spotlight{background:var(--soft)}html[data-
    window.scrollTo({top:0,behavior:reduced?'instant':'smooth'});
  });
 })();
-</script><script src="/assets/site-events.js?v=offers1" defer></script><script src="/assets/digital-launch.js" defer></script><script src="/assets/lead-tracking.js" defer></script></body></html>
+</script><script src="/assets/site-events.js?v=offers1" defer></script><script src="/assets/digital-launch.js" defer></script><script src="/assets/lead-tracking.js" defer></script><script id="lev-sign-hero-js">
+document.addEventListener('DOMContentLoaded',()=>{const v=document.getElementById('lev-sign-video'),b=document.getElementById('lev-sign-play'),c=document.getElementById('lev-sign-caption');
+if(!v||!b||!c)return;
+const box=v.closest('figure'),motion=window.matchMedia('(prefers-reduced-motion: reduce)');
+let started=false,manual=false,observer=null;
+v.muted=true;v.controls=false;v.preload='none';b.hidden=false;
+function sync(){const t=v.currentTime||0,amount=Math.min(1,Math.max(0,(t-.25)/1.05));c.style.setProperty('--lev-progress',amount);box.classList.toggle('is-signing',t>=.25&&t<=1.34&&!v.paused);box.classList.toggle('has-played',t>=1.34);b.textContent=v.ended?'ניגון מחדש':v.paused?'ניגון':'עצירה';b.setAttribute('aria-label',v.ended?'ניגון סרטון הברכה מחדש':v.paused?'ניגון סרטון הברכה':'עצירת סרטון הברכה');}
+function play(){started=true;try{const p=v.play();if(p&&p.catch)p.catch(()=>{v.controls=true;b.hidden=true;});}catch(e){v.controls=true;b.hidden=true;}}
+v.addEventListener('timeupdate',sync);v.addEventListener('play',sync);v.addEventListener('pause',sync);v.addEventListener('ended',sync);
+v.addEventListener('error',()=>{v.controls=true;b.hidden=true;});
+b.addEventListener('click',()=>{manual=true;started=true;if(!v.paused){v.pause();return;}if(v.ended)v.currentTime=0;play();});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&!v.paused)v.pause()});
+const onMotion=()=>{if(motion.matches&&!v.paused)v.pause()};if(motion.addEventListener)motion.addEventListener('change',onMotion);
+if(!motion.matches&&!navigator.connection?.saveData&&'IntersectionObserver'in window){observer=new IntersectionObserver(entries=>{const e=entries[0];if(e.isIntersecting&&e.intersectionRatio>=.55&&!started&&!manual){play();}else if(!e.isIntersecting&&!v.paused){v.pause();}},{threshold:[0,.55]});observer.observe(v);}
+sync();
+});
+</script></body></html>
